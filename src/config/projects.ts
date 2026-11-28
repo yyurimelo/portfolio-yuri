@@ -1,4 +1,4 @@
-export type CoverKey = "flock" | "agile" | "paulo" | "iprazos" | "lyra" | "flow" | "mobi";
+export type CoverKey = "flock" | "nova" | "agile" | "paulo" | "iprazos" | "lyra" | "flow" | "mobi";
 
 export type ProjectLink = { label: string; href: string };
 
@@ -80,6 +80,53 @@ export const projects: Project[] = [
         poster: "/projects/flock/wrapped-poster.webp",
         aspect: "16 / 10",
         caption: "Wrapped: a noite contada pelos olhos de quem estava lá.",
+      },
+    ],
+  },
+  {
+    slug: "nova",
+    title: "NOVA",
+    period: "2026",
+    role: "Full-stack · Produto autoral",
+    summary:
+      "Player de streaming com experiência premium para Windows e TVs Samsung e LG, com a mesma interface no PC e no controle remoto, e uma landing própria para apresentar e distribuir o app.",
+    highlights: [
+      "App desktop em Tauri (Rust) e interface React compartilhada com as TVs (Samsung Tizen e LG webOS).",
+      "Monorepo por responsabilidade: domínio, provedores, player, navegação e design system em pacotes separados.",
+      "Player com backends plugáveis (nativo, hls.js, mpegts.js) e recuperação com tentativas finitas, sem loops.",
+      "Navegação por controle remoto com foco espacial: a mesma composição funciona na TV e no PC.",
+      "Senha guardada no cofre do sistema e catálogo com cache stale-while-revalidate e busca indexada num Web Worker.",
+      "Landing em Next.js com zoom interativo nos dispositivos e guia de instalação por plataforma.",
+    ],
+    stack: ["Tauri", "Rust", "React", "TypeScript", "Vite", "hls.js", "Next.js 16", "IndexedDB"],
+    links: [],
+    media: [
+      {
+        kind: "video",
+        frame: "browser",
+        url: "nova",
+        src: "/projects/nova/intro.mp4",
+        poster: "/projects/nova/intro-poster.webp",
+        aspect: "16 / 10",
+        caption: "Landing: o horizonte surgindo no hero, a seção de produto e o zoom interativo no notebook e na TV.",
+      },
+      {
+        kind: "image",
+        frame: "browser",
+        url: "nova",
+        src: "/projects/nova/devices.webp",
+        width: 1920,
+        height: 1200,
+        caption: "A mesma interface no notebook e na TV; cada dispositivo abre em zoom ao clicar.",
+      },
+      {
+        kind: "image",
+        frame: "browser",
+        url: "nova/plataformas",
+        src: "/projects/nova/downloads.webp",
+        width: 1920,
+        height: 1200,
+        caption: "Página de download com o passo a passo para Windows, Samsung e LG.",
       },
     ],
   },
@@ -274,6 +321,15 @@ export const projects: Project[] = [
         poster: "/projects/flow/preview-poster.webp",
         aspect: "1280 / 602",
         caption: "Admin envia, o destinatário recebe na hora: duas sessões lado a lado.",
+      },
+      {
+        kind: "image",
+        frame: "plain",
+        src: "/projects/flow/architecture.webp",
+        width: 1280,
+        height: 640,
+        caption:
+          "Arquitetura: a API só publica na fila; o worker processa e emite no Redis, e o WebSocket entrega a todos os clientes conectados.",
       },
       {
         kind: "image",

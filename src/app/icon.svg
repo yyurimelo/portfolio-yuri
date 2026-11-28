@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Same blues as the hero band: brand-soft → brand-electric → brand -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8db2ff" />
+      <stop offset="0.45" stop-color="#3aa6ff" />
+      <stop offset="1" stop-color="#2b5cff" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#glow)" />
+  <g transform="translate(54 107) scale(0.55)" fill="#ffffff">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M357.57 0.76001L228.59 299.78H218.51C204.1 299.78 200.49 297.62 195.45 283.93L80.8799 0.76001H0.179932L127.72 320.68C140.69 353.82 155.82 367.51 199.05 367.51L130.27 528C146.78 531.81 185.21 532.65 211.34 530.51L438.99 0.76001H357.57Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M317.44 296.65C320.5 289.23 325.73 284 333.59 284C342.31 284 348.86 290.54 348.86 301.01V474.67C348.86 513.5 370.67 539.24 413.87 539.24C453.14 539.24 472.33 518.3 483.68 484.7L555.24 296.65C557.85 289.23 563.96 284 571.38 284C580.11 284 586.21 290.54 586.21 301.01V528.39C595.48 534.4 628.81 534.4 638.14 528.41V298.39C638.14 260 616.32 234.26 572.69 234.26C533.42 234.26 514.66 255.2 503.31 288.79L431.76 476.85C429.14 484.27 423.03 489.07 415.18 489.07C406.45 489.07 400.34 482.52 400.34 472.49V298.39C400.34 260 378.53 234.26 334.89 234.26C295.63 234.26 276.86 255.2 265.52 288.79L175.21 531.64C197.64 531.87 221.03 530.48 231.73 527.48L317.44 296.65Z" />
+    <path d="M684.07 367.18V426.52H733.81V367.18H684.07Z" />
+  </g>
+</svg>

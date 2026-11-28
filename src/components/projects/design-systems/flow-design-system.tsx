@@ -67,7 +67,7 @@ export function FlowDesignSystem() {
       aria-labelledby="flow-ds-title"
       className={cn(inter.variable, newsreader.variable, "mx-auto max-w-6xl px-5 pb-20 sm:px-8 md:pb-28")}
     >
-      <div className="overflow-hidden rounded-[1.75rem] bg-[#0B0908] p-6 font-[family-name:var(--font-flow-sans)] text-white sm:p-10 md:p-14">
+      <div className="overflow-hidden rounded-[1.75rem] bg-[#0B0908] p-5 font-[family-name:var(--font-flow-sans)] text-white sm:p-10 md:p-14">
         <FadeIn inView y={16} className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className={label}>Flow · Design system</p>
@@ -92,7 +92,7 @@ export function FlowDesignSystem() {
               <li
                 key={color.token}
                 className={cn(
-                  "flex aspect-[4/5] flex-col justify-end rounded-2xl p-4",
+                  "flex aspect-[5/4] flex-col justify-end rounded-2xl p-4 sm:aspect-[4/5]",
                   color.text,
                   color.ring && "ring-1 ring-inset ring-white/12",
                 )}
@@ -106,14 +106,14 @@ export function FlowDesignSystem() {
           </ul>
         </FadeIn>
 
-        <div className="mt-12 grid gap-3 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-3 lg:grid-cols-2 [&>*]:min-w-0">
           <FadeIn inView className="flex flex-col rounded-2xl bg-white/[0.04] p-6 ring-1 ring-inset ring-white/8">
             <h3 className={label}>Logotipo · Newsreader Italic</h3>
-            <p className="my-auto py-8 font-[family-name:var(--font-flow-display)] text-8xl italic leading-none text-[#FF6D1F]">
+            <p className="my-auto py-8 font-[family-name:var(--font-flow-display)] text-7xl italic leading-none text-[#FF6D1F] sm:text-8xl">
               Flow
             </p>
             <p className="text-sm font-light text-white/55">
-              Sempre <code className="font-mono text-xs text-white/75">font-display italic text-primary</code>.
+              Sempre <code className="break-words font-mono text-xs text-white/75">font-display italic text-primary</code>.
               Usada só no nome da marca, nunca em outro texto.
             </p>
           </FadeIn>
@@ -121,11 +121,11 @@ export function FlowDesignSystem() {
             <h3 className={label}>Interface · Inter Variable</h3>
             <ul className="mt-5 divide-y divide-white/8">
               {weights.map((weight) => (
-                <li key={weight.value} className="flex items-baseline justify-between gap-4 py-2.5">
+                <li key={weight.value} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <span className="text-xl" style={{ fontWeight: weight.value }}>
                     {weight.name}
                   </span>
-                  <span className="text-right text-xs font-light text-white/45">
+                  <span className="text-xs font-light text-white/45 sm:text-right">
                     <span className="font-mono text-white/30">{weight.value}</span> · {weight.use}
                   </span>
                 </li>
@@ -134,7 +134,7 @@ export function FlowDesignSystem() {
           </FadeIn>
         </div>
 
-        <div className="mt-3 grid gap-3 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
           <FadeIn inView className="rounded-2xl bg-white/[0.04] p-6 ring-1 ring-inset ring-white/8">
             <h3 className={label}>Componentes</h3>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -155,12 +155,12 @@ export function FlowDesignSystem() {
                 <Bell className="size-3.5" aria-hidden />
               </span>
               <div className="min-w-0 pr-4">
-                <p className="text-sm font-semibold">Olá John, essa é pra você!</p>
+                <p className="text-sm font-semibold leading-snug">Olá John, essa é pra você!</p>
                 <p className="mt-0.5 truncate text-xs font-light text-white/50">
                   Fiquei sabendo que você está usando o Flow. Tenho uma tarefa simples pra você.
                 </p>
-                <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-light text-white/40">
-                  Yuri Melo <span className="text-white/20">·</span> há 2 min
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 whitespace-nowrap text-[11px] font-light text-white/40">
+                  <span>Yuri Melo</span> <span className="text-white/20">·</span> <span>há 2 min</span>
                   <span className="text-white/20">·</span>
                   <span className="flex items-center gap-0.5 text-[#FF6D1F]/70">
                     <Info className="size-2.5" aria-hidden />
@@ -186,7 +186,7 @@ export function FlowDesignSystem() {
 
           <FadeIn inView delay={0.08} className="rounded-2xl bg-white/[0.04] p-6 ring-1 ring-inset ring-white/8">
             <h3 className={label}>Raio · base 0.625rem</h3>
-            <ul className="mt-6 flex items-end gap-3">
+            <ul className="mt-6 flex flex-wrap items-end gap-3">
               {radii.map((radius) => (
                 <li key={radius.name} className="flex flex-col items-center gap-2">
                   <span

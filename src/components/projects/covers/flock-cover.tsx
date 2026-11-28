@@ -35,7 +35,7 @@ export function FlockCover({ active, hero }: CoverProps) {
       </PhoneFrame>
 
       <CoverBadge
-        logo={{ src: "/projects/flock/logo.png", width: 292, height: 280 }}
+        logo={{ src: "/projects/flock/mark.svg", width: 494, height: 494 }}
         label="Flock"
       />
     </CoverStage>

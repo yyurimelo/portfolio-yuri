@@ -29,7 +29,8 @@ export function CoverStage({ background, className, children }: CoverStageProps)
 }
 
 type CoverBadgeProps = {
-  logo?: { src: string; width: number; height: number };
+  /** `scale` shrinks wide wordmarks so every badge carries the same visual weight. */
+  logo?: { src: string; width: number; height: number; scale?: number };
   label?: string;
 };
 
@@ -47,7 +48,8 @@ export function CoverBadge({ logo, label }: CoverBadgeProps) {
           width={logo.width}
           height={logo.height}
           unoptimized={logo.src.endsWith(".svg")}
-          className="block h-[2.6cqw] w-auto"
+          className="block w-auto"
+          style={{ height: `${2.6 * (logo.scale ?? 1)}cqw` }}
         />
       )}
       {label && <span className="leading-none">{label}</span>}

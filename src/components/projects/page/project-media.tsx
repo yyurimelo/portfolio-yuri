@@ -1,11 +1,10 @@
-import Image from "next/image";
-
 import { FadeIn } from "@/components/motion/fade-in";
 import type { ProjectMedia as Media } from "@/config/projects";
 
 import { BrowserFrame } from "../devices/browser-frame";
 import { PhoneFrame } from "../devices/phone-frame";
 import { InViewVideo } from "../media/in-view-video";
+import { ZoomableImage } from "../media/zoomable-image";
 
 /** The project's recordings and screens, one framed block per item. */
 export function ProjectMedia({ media }: { media: Media[] }) {
@@ -30,9 +29,9 @@ function MediaBlock({ item }: { item: Media }) {
         <div className="flex items-end justify-center gap-[3%] overflow-hidden">
           {item.screens.map((src, index) => (
             <PhoneFrame key={src} className={index % 2 ? "w-[21%] translate-y-[6%]" : "w-[21%]"}>
-              <Image
+              <ZoomableImage
                 src={src}
-                alt=""
+                alt={item.caption}
                 width={540}
                 height={1200}
                 sizes="(min-width: 768px) 240px, 22vw"
@@ -47,9 +46,9 @@ function MediaBlock({ item }: { item: Media }) {
 
   const content =
     item.kind === "image" ? (
-      <Image
+      <ZoomableImage
         src={item.src}
-        alt=""
+        alt={item.caption}
         width={item.width}
         height={item.height}
         sizes="(min-width: 1152px) 1040px, 92vw"
