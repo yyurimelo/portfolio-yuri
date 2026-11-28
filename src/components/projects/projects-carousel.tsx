@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
@@ -83,6 +84,8 @@ export function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
   const cursorY = useSpring(0, spring.soft);
 
   const count = projects.length;
+  // Off screen there is nothing to drift, decode or play.
+  const onScreen = useInView(containerRef, { margin: "100px 0px" });
 
   useEffect(() => {
     const element = containerRef.current;
@@ -97,7 +100,7 @@ export function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
   const paused = pointerInside || hoveredIndex !== null || reduceMotion;
 
   useAnimationFrame((_, delta) => {
-    if (!geometry) return;
+    if (!geometry || !onScreen) return;
     const dt = Math.min(delta, 64) / 1000;
 
     if (!drag.current) {
@@ -106,8 +109,15 @@ export function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
       target.current += velocity.current * dt;
     }
 
+    // Once the row has caught up and nothing pushes it, stop writing styles:
+    // an idle carousel should cost zero frames.
     const current = offset.get();
-    offset.set(current + (target.current - current) * ease(SMOOTHING, dt));
+    const gap = target.current - current;
+    if (Math.abs(gap) < 0.05 && Math.abs(velocity.current) < 0.5) {
+      if (gap !== 0) offset.set(target.current);
+      return;
+    }
+    offset.set(current + gap * ease(SMOOTHING, dt));
   });
 
   const activeRef = useRef(0);
@@ -205,7 +215,7 @@ export function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
             <ArcSlot key={project.slug} index={index} offset={offset} geometry={geometry}>
               <ProjectCard
                 project={project}
-                active={index === activeIndex || index === hoveredIndex}
+                active={onScreen && (index === activeIndex || index === hoveredIndex)}
                 shouldNavigate={() => !suppressClick.current}
                 onFocus={(event) => centerOnKeyboardFocus(event, index)}
                 onHoverChange={(hovered) =>

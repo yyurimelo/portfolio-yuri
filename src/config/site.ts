@@ -3,13 +3,13 @@ export const siteConfig = {
   firstName: "Yuri",
   title: "Yuri Melo | Full-stack Developer",
   description:
-    "Desenvolvedor full-stack focado em engenharia de software e IA. Construo produtos digitais rápidos, escaláveis e inteligentes, do back-end à interface.",
+    "Desenvolvedor full-stack focado em engenharia de software e IA. Construo produtos digitais rápidos, escaláveis e inteligentes, da arquitetura ao último pixel.",
   locale: "pt-BR",
   location: "Rio de Janeiro, Brasil",
   tagline: "Full-stack · Engenharia de Software & IA",
   roles: ["Full-stack Developer", "Software Engineer", "AI Builder"],
   intro:
-    "apaixonado por construir produtos digitais rápidos e inteligentes, do back-end à interface, que entregam valor real.",
+    "apaixonado por construir produtos digitais rápidos e inteligentes, da arquitetura ao último pixel, que entregam valor real.",
   availability: "Disponível para projetos",
   proof: {
     highlight: "+1.000 eventos",
@@ -27,8 +27,8 @@ export const siteConfig = {
     { label: "Instagram", handle: "@yyurimelo", href: "https://www.instagram.com/yyurimelo/" },
   ],
   resume: [
-    { label: "Currículo (PT)", href: "/cv/yuri-melo-cv-pt.pdf" },
-    { label: "Resume (EN)", href: "/cv/yuri-melo-cv-en.pdf" },
+    { label: "Currículo (PT)", href: "/cv/yuri-melo-fullstack-pt.pdf" },
+    { label: "Resume (EN)", href: "/cv/yuri-melo-fullstack-en.pdf" },
   ],
   navigation: [
     { label: "Início", href: "/#inicio" },

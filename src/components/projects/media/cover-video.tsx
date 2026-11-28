@@ -5,6 +5,9 @@ import { useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
+/** A card must stay active this long before its clip starts (skips fly-bys). */
+const PLAY_DELAY_MS = 400;
+
 type CoverVideoProps = {
   src: string;
   poster: string;
@@ -26,13 +29,19 @@ export function CoverVideo({ src, poster, active, className }: CoverVideoProps) 
     const video = ref.current;
     if (!video) return;
 
-    if (shouldPlay) {
+    if (!shouldPlay) {
+      video.pause();
+      return;
+    }
+    // Start decoding only once the card has settled in the spotlight, so
+    // scrolling past or a quick drift does not trigger a burst of work.
+    const timer = window.setTimeout(() => {
+      video.preload = "auto";
       video.play().catch(() => {
         /* Autoplay can be refused (e.g. data saver); the poster stays. */
       });
-    } else {
-      video.pause();
-    }
+    }, PLAY_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, [shouldPlay]);
 
   return (
@@ -43,7 +52,7 @@ export function CoverVideo({ src, poster, active, className }: CoverVideoProps) 
       muted
       loop
       playsInline
-      preload={shouldPlay ? "auto" : "none"}
+      preload="none"
       aria-hidden
       className={cn("size-full object-cover", className)}
     />

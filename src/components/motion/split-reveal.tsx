@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, stagger, type Variants } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
+import { useSkipEntrance } from "@/lib/navigation-state";
 
 type SplitRevealProps = {
   text: string;
@@ -26,8 +28,12 @@ const word: Variants = {
 
 /**
  * Masked word-by-word reveal: each word slides up from behind its own clip.
- * Plays once, the first time the text enters the viewport.
- * Screen readers get the full sentence through `aria-label`.
+ * Plays once, the first time the text enters the viewport, and not at all
+ * when the user comes back to the page with back/forward.
+ *
+ * Once the reveal is over the per-word masks are swapped for plain text:
+ * fewer elements, nothing left on its own layer, and no risk of the browser
+ * failing to repaint a word that sat inside a transformed clip.
  */
 export function SplitReveal({
   text,
@@ -37,8 +43,20 @@ export function SplitReveal({
   step = 0.08,
   duration = 1.1,
 }: SplitRevealProps) {
-  const Tag = motion[as];
+  const skipEntrance = useSkipEntrance();
+  const [settled, setSettled] = useState(skipEntrance);
+  const timer = useRef<number | undefined>(undefined);
   const words = text.split(" ");
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  if (settled) {
+    const Plain = as;
+    return <Plain className={className}>{text}</Plain>;
+  }
+
+  const Tag = motion[as];
+  const total = (delay + step * (words.length - 1) + duration) * 1000;
 
   return (
     <Tag
@@ -48,6 +66,10 @@ export function SplitReveal({
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
       transition={{ delayChildren: stagger(step, { startDelay: delay }) }}
+      onAnimationStart={() => {
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setSettled(true), total + 80);
+      }}
     >
       {words.map((value, index) => (
         <span
@@ -62,7 +84,7 @@ export function SplitReveal({
           )}
         >
           <motion.span
-            className="inline-block origin-bottom-left will-change-transform"
+            className="inline-block origin-bottom-left"
             variants={word}
             custom={duration}
           >

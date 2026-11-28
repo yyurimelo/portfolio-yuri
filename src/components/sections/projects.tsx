@@ -23,7 +23,7 @@ export function Projects() {
         </h2>
       </header>
 
-      <FadeIn inView y={60} blur={12} duration={1.4}>
+      <FadeIn inView y={60} blur={0} duration={1.4}>
         <ProjectsCarousel projects={projects} />
       </FadeIn>
 

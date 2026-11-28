@@ -176,9 +176,9 @@ export const projects: Project[] = [
       "Parceria designer e dev: o layout veio do Figma do Paulo, a implementação é minha.",
       "Intro animada com a marca e transição em onda, na cor de cada projeto, ao abrir um case.",
       "Páginas de case com slider de antes e depois e carrossel de resultados.",
-      "Todas as animações feitas só com CSS e React, sem biblioteca de motion.",
+      "Do Figma ao código com Claude Code e o MCP do Figma, lendo o design direto do arquivo, com componentes organizados por seção e tokens de design centralizados.",
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Figma"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Figma", "Claude Code", "Figma MCP"],
     links: [{ label: "Ver site", href: "https://www.paulodsgn.com.br/" }],
     media: [
       {

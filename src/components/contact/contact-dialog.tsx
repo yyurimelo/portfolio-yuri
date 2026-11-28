@@ -42,13 +42,16 @@ const channels = [
 
 type ContactDialogProps = {
   /** Element that opens the dialog. Rendered as the trigger itself. */
-  children: React.ReactElement;
+  children?: React.ReactElement;
+  /** Controlled mode, for callers that open the dialog themselves. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
-export function ContactDialog({ children }: ContactDialogProps) {
+export function ContactDialog({ children, open, onOpenChange }: ContactDialogProps) {
   return (
-    <Dialog>
-      <DialogTrigger render={children} />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {children && <DialogTrigger render={children} />}
       <DialogContent className="gap-6 rounded-3xl p-6 sm:max-w-md">
         <DialogHeader className="gap-1">
           <DialogTitle className="font-serif text-3xl font-normal italic">

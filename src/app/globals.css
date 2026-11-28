@@ -20,6 +20,24 @@
   --color-brand-mist: #d9e5ff;
 
   --animate-marquee: marquee 42s linear infinite;
+  --animate-drift-a: drift-a 14s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  --animate-drift-b: drift-b 17s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  @keyframes drift-a {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(18%, -10%) scale(1.15);
+    }
+  }
+  @keyframes drift-b {
+    from {
+      transform: translate(0, 0) scale(1.1);
+    }
+    to {
+      transform: translate(-16%, 8%) scale(0.95);
+    }
+  }
   @keyframes marquee {
     to {
       transform: translateX(-100%);
@@ -145,4 +163,10 @@
   html {
     @apply font-sans;
   }
+}
+/* Looping decorations stop while their section is out of view (see usePauseOffscreen). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }

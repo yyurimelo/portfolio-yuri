@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { EASE_OUT } from "@/lib/motion";
+import { useSkipEntrance } from "@/lib/navigation-state";
 
 type RotatingTextProps = {
   items: readonly string[];
@@ -28,6 +29,7 @@ export function RotatingText({
   interval = 3.4,
 }: RotatingTextProps) {
   const reduceMotion = useReducedMotion();
+  const skipEntrance = useSkipEntrance();
   const [index, setIndex] = useState(0);
   const [hasCycled, setHasCycled] = useState(false);
 
@@ -52,7 +54,7 @@ export function RotatingText({
     <span className={className}>
       <span className="sr-only">{items.join(", ")}</span>
       <span aria-hidden className="grid">
-        <AnimatePresence initial>
+        <AnimatePresence initial={!skipEntrance}>
           <motion.span
             key={current}
             className="col-start-1 row-start-1 whitespace-nowrap"
@@ -60,9 +62,9 @@ export function RotatingText({
             {Array.from(current).map((char, charIndex) => (
               <motion.span
                 key={charIndex}
-                className="inline-block will-change-transform"
+                className="inline-block"
                 initial={{ opacity: 0, y: "0.32em", filter: "blur(12px)" }}
-                animate={{ opacity: 1, y: "0em", filter: "blur(0px)" }}
+                animate={{ opacity: 1, y: "0em", filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                 exit={{
                   opacity: 0,
                   y: "-0.2em",

@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { FadeIn } from "@/components/motion/fade-in";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { siteConfig } from "@/config/site";
+import { usePauseOffscreen } from "@/hooks/use-pause-offscreen";
 import { usePointerParallax } from "@/hooks/use-pointer-parallax";
 import { heroTimeline } from "@/lib/motion";
 
@@ -24,6 +25,7 @@ import { HeroProof } from "./hero-proof";
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const pointer = usePointerParallax();
+  usePauseOffscreen(sectionRef);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -75,7 +77,7 @@ export function Hero() {
           <AvailabilityBadge />
         </FadeIn>
 
-        <div className="absolute right-[7%] top-[53%] hidden w-[17rem] md:block lg:right-[9%]">
+        <div className="absolute right-[5%] top-[53%] hidden w-[17rem] md:block xl:right-[6%] xl:w-[22.5rem]">
           <SplitReveal
             as="p"
             text={siteConfig.intro}

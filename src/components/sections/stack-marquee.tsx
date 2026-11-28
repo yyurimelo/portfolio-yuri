@@ -13,6 +13,8 @@ import {
   SiTypescript,
 } from "react-icons/si";
 
+import { PauseOffscreenSection } from "@/components/motion/pause-offscreen";
+
 const stack: { name: string; icon: IconType }[] = [
   { name: "TypeScript", icon: SiTypescript },
   { name: "React", icon: SiReact },
@@ -27,10 +29,10 @@ const stack: { name: string; icon: IconType }[] = [
   { name: "Figma", icon: SiFigma },
 ];
 
-/** Infinite, edge-faded logo strip. Pure CSS, pauses on hover. */
+/** Infinite, edge-faded logo strip. Pure CSS; pauses on hover and off screen. */
 export function StackMarquee() {
   return (
-    <section aria-label="Tecnologias" className="relative bg-paper py-10">
+    <PauseOffscreenSection aria-label="Tecnologias" className="relative bg-paper py-10">
       <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         {[0, 1].map((copy) => (
           <ul
@@ -50,6 +52,6 @@ export function StackMarquee() {
           </ul>
         ))}
       </div>
-    </section>
+    </PauseOffscreenSection>
   );
 }
