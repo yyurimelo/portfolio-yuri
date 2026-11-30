@@ -21,7 +21,7 @@ export function PauloCover({ active, hero }: CoverProps) {
         <div className="aspect-[16/10]">
           <CoverVideo
             src={hero ? "/projects/paulo/showcase.mp4" : "/projects/paulo/showcase-cover.mp4"}
-            poster="/projects/paulo/showcase-poster.webp"
+            poster={hero ? "/projects/paulo/showcase-poster.webp" : "/projects/paulo/showcase-poster-sm.webp"}
             active={active}
           />
         </div>

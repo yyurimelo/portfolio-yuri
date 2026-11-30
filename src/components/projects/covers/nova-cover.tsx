@@ -18,7 +18,7 @@ export function NovaCover({ active, hero }: CoverProps) {
         <div className="aspect-[16/10]">
           <CoverVideo
             src={hero ? "/projects/nova/intro.mp4" : "/projects/nova/intro-cover.mp4"}
-            poster="/projects/nova/intro-poster.webp"
+            poster={hero ? "/projects/nova/intro-poster.webp" : "/projects/nova/intro-poster-sm.webp"}
             active={active}
           />
         </div>

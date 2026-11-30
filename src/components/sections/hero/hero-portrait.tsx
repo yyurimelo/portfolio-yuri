@@ -26,6 +26,8 @@ export function HeroPortrait() {
         width={1100}
         height={1214}
         preload
+        fetchPriority="high"
+        loading="eager"
         sizes="(min-width: 768px) 720px, 90vw"
         className="h-full w-auto max-w-none select-none object-contain [mask-image:linear-gradient(to_bottom,black_62%,transparent_96%)]"
         draggable={false}

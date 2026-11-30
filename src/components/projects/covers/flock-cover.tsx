@@ -17,7 +17,7 @@ export function FlockCover({ active, hero }: CoverProps) {
         <div className="aspect-[16/10]">
           <CoverVideo
             src={hero ? "/projects/flock/landing.mp4" : "/projects/flock/landing-cover.mp4"}
-            poster="/projects/flock/landing-poster.webp"
+            poster={hero ? "/projects/flock/landing-poster.webp" : "/projects/flock/landing-poster-sm.webp"}
             active={active}
           />
         </div>

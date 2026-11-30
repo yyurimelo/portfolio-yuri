@@ -14,7 +14,7 @@ export function IprazosCover({ active, hero }: CoverProps) {
         <div className="aspect-video">
           <CoverVideo
             src={hero ? "/projects/iprazos/site.mp4" : "/projects/iprazos/site-cover.mp4"}
-            poster="/projects/iprazos/site-poster.webp"
+            poster={hero ? "/projects/iprazos/site-poster.webp" : "/projects/iprazos/site-poster-sm.webp"}
             active={active}
           />
         </div>

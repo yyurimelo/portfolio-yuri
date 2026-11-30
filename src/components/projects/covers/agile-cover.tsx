@@ -14,7 +14,7 @@ export function AgileCover({ active, hero }: CoverProps) {
         <div className="aspect-video">
           <CoverVideo
             src={hero ? "/projects/agile/landing.mp4" : "/projects/agile/landing-cover.mp4"}
-            poster="/projects/agile/landing-poster.webp"
+            poster={hero ? "/projects/agile/landing-poster.webp" : "/projects/agile/landing-poster-sm.webp"}
             active={active}
           />
         </div>
@@ -24,7 +24,7 @@ export function AgileCover({ active, hero }: CoverProps) {
         <div className="aspect-[480/597]">
           <CoverVideo
             src="/projects/agile/promo.mp4"
-            poster="/projects/agile/promo-poster.webp"
+            poster={hero ? "/projects/agile/promo-poster.webp" : "/projects/agile/promo-poster-sm.webp"}
             active={active}
           />
         </div>
