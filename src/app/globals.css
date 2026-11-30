@@ -20,6 +20,16 @@
   --color-brand-mist: #d9e5ff;
 
   --animate-marquee: marquee 42s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
   --animate-drift-a: drift-a 14s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
   --animate-drift-b: drift-b 17s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
   @keyframes drift-a {
@@ -169,4 +179,42 @@
 [data-offscreen] *::before,
 [data-offscreen] *::after {
   animation-play-state: paused !important;
+}
+
+/* Slim scrollbar in the site palette: no track, no arrows, a soft ink thumb
+   that turns brand blue on hover. Standard properties only where the
+   ::-webkit-scrollbar pseudo-elements are unsupported (Firefox), since
+   Chrome lets them override the custom styling. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-ink) 22%, transparent) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-ink) 22%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand) padding-box;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-button:single-button {
+  display: none;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { designSystems } from "@/components/projects/design-systems";
 import { NextProject } from "@/components/projects/page/next-project";
@@ -39,6 +40,7 @@ export default function ProjectPage({ params }: Props) {
           <ProjectContent params={params} />
         </Suspense>
       </main>
+      <SiteFooter />
     </>
   );
 }

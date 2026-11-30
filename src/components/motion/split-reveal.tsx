@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, stagger, type Variants } from "motion/react";
 
-import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
 import { useSkipEntrance } from "@/lib/navigation-state";
 
@@ -72,25 +71,26 @@ export function SplitReveal({
       }}
     >
       {words.map((value, index) => (
-        <span
-          key={`${value}-${index}`}
-          aria-hidden
-          className={cn(
+        <Fragment key={`${value}-${index}`}>
+          {/* A real space (not margin) so line breaks and centering match the
+              settled plain text exactly: no jump when the masks are removed. */}
+          {index > 0 && " "}
+          <span
+            aria-hidden
             // Breathing room on every side so italic overhangs, ascenders and
-            // descenders are not clipped by the mask; negative margins cancel it
-            // out in the layout.
-            "-mx-[0.1em] -mb-[0.14em] -mt-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.14em] pt-[0.1em] align-bottom",
-            index < words.length - 1 && "mr-[0.14em]",
-          )}
-        >
-          <motion.span
-            className="inline-block origin-bottom-left"
-            variants={word}
-            custom={duration}
+            // descenders are not clipped by the mask; negative margins cancel
+            // it out in the layout.
+            className="-mx-[0.1em] -mb-[0.14em] -mt-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.14em] pt-[0.1em] align-bottom"
           >
-            {value}
-          </motion.span>
-        </span>
+            <motion.span
+              className="inline-block origin-bottom-left"
+              variants={word}
+              custom={duration}
+            >
+              {value}
+            </motion.span>
+          </span>
+        </Fragment>
       ))}
     </Tag>
   );
