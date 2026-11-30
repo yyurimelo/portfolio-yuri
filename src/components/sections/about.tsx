@@ -65,7 +65,7 @@ export function About() {
             <p className="text-[clamp(1.15rem,1.6vw,1.35rem)] leading-relaxed text-ink/80">
               Desenvolvedor full stack que gosta de transformar ideia em produto: da modelagem do
               banco à última animação da interface. Comecei no técnico em informática do CEFET/RJ e,
-              desde então, construo sistemas web e mobile, hoje com foco em produtos com IA, performance e uma experiência que encanta.
+              desde então, construo sistemas web e mobile, hoje com foco em produtos com IA, alta performance e entrega contínua.
             </p>
           </FadeIn>
 
