@@ -43,29 +43,6 @@ export function FadeIn({
   ...props
 }: FadeInProps) {
   const skipEntrance = useSkipEntrance();
-
-  // Mount entrances are plain CSS so they start at first paint, before
-  // hydration. Only scroll-triggered reveals need Motion.
-  if (!inView) {
-    const { className, style, ...rest } = props;
-    return (
-      <motion.div
-        className={skipEntrance ? className : cn("animate-enter", className)}
-        style={{
-          ...style,
-          ["--enter-x" as string]: `${x}px`,
-          ["--enter-y" as string]: `${y}px`,
-          ["--enter-blur" as string]: `${blur}px`,
-          ["--enter-duration" as string]: `${duration}s`,
-          animationDelay: `${delay}s`,
-        }}
-        {...rest}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
   const hidden = blur > 0 ? { opacity: 0, x, y, filter: `blur(${blur}px)` } : { opacity: 0, x, y };
   const shown = blur > 0 ? visible : { opacity: 1, x: 0, y: 0 };
 
@@ -77,6 +54,7 @@ export function FadeIn({
         : { animate: shown })}
       transition={enter(delay, duration)}
       {...props}
+      className={cn("ios-no-blur", props.className)}
     >
       {children}
     </motion.div>

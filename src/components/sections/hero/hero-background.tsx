@@ -2,8 +2,7 @@
 
 import { motion, useTransform, type MotionValue } from "motion/react";
 
-import { heroTimeline } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { enter, heroTimeline } from "@/lib/motion";
 import { useSkipEntrance } from "@/lib/navigation-state";
 
 type HeroBackgroundProps = {
@@ -26,13 +25,15 @@ export function HeroBackground({ pointerX, pointerY }: HeroBackgroundProps) {
 
   return (
     <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-paper">
-      <div
-        className={cn("absolute inset-x-0 top-[18%] h-[64%] origin-center", !skipEntrance && "animate-enter-band")}
+      <motion.div
+        className="absolute inset-x-0 top-[18%] h-[64%] origin-center"
         style={{
           background:
             "linear-gradient(180deg, transparent 0%, var(--color-brand-mist) 22%, var(--color-brand-soft) 46%, var(--color-brand-mist) 74%, transparent 100%)",
-          animationDelay: `${heroTimeline.background}s`,
         }}
+        initial={skipEntrance ? false : { opacity: 0, scaleY: 0.4 }}
+        animate={{ opacity: 1, scaleY: 1 }}
+        transition={enter(heroTimeline.background, 1.8)}
       />
 
       <motion.div className="absolute inset-0 will-change-transform" style={{ x: glowX, y: glowY }}>

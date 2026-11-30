@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { heroTimeline } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
+
+import { enter, heroTimeline } from "@/lib/motion";
 import { useSkipEntrance } from "@/lib/navigation-state";
 import { siteConfig } from "@/config/site";
 
@@ -13,17 +14,11 @@ export function HeroPortrait() {
   const skipEntrance = useSkipEntrance();
 
   return (
-    <div
-      className={cn("relative h-full", !skipEntrance && "animate-enter")}
-      style={
-        {
-          "--enter-y": "120px",
-          "--enter-scale": "1.05",
-          "--enter-blur": "14px",
-          "--enter-duration": "1.6s",
-          animationDelay: `${heroTimeline.portrait}s`,
-        } as React.CSSProperties
-      }
+    <motion.div
+      className="ios-no-blur relative h-full"
+      initial={skipEntrance ? false : { opacity: 0, y: 120, scale: 1.05, filter: "blur(14px)" }}
+      animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
+      transition={enter(heroTimeline.portrait, 1.6)}
     >
       <Image
         src="/images/yuri-melo-portrait.webp"
@@ -35,6 +30,6 @@ export function HeroPortrait() {
         className="h-full w-auto max-w-none select-none object-contain [mask-image:linear-gradient(to_bottom,black_62%,transparent_96%)]"
         draggable={false}
       />
-    </div>
+    </motion.div>
   );
 }

@@ -25,7 +25,6 @@ export function HeroHeading() {
         <span aria-hidden className="block">
           <SplitReveal
             text={`Olá, eu sou ${siteConfig.firstName}`}
-            immediate
             delay={heroTimeline.heading}
             className="block text-[clamp(2.75rem,7.4vw,6.75rem)] font-medium leading-[0.95] tracking-[-0.035em]"
           />
