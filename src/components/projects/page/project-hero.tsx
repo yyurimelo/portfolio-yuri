@@ -50,6 +50,7 @@ export function ProjectHero({ project, position, total }: ProjectHeroProps) {
       <h1 className="mt-14 text-ink md:mt-20">
         <SplitReveal
           text={project.title}
+          immediate
           delay={0.1}
           className="block font-serif text-[clamp(4.25rem,13vw,11rem)] italic leading-[0.95] tracking-[-0.02em]"
         />
@@ -59,6 +60,7 @@ export function ProjectHero({ project, position, total }: ProjectHeroProps) {
         <SplitReveal
           as="p"
           text={project.summary}
+          immediate
           delay={0.3}
           step={0.012}
           duration={0.9}

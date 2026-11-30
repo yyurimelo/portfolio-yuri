@@ -52,7 +52,7 @@ export function LyraCover({ active, hero }: CoverProps) {
 
       <CoverBadge
         logo={{ src: "/projects/lyra/logo.png", width: 1281, height: 410 }}
-        label="Tempo real"
+        label="Chat"
       />
     </CoverStage>
   );

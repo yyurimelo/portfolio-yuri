@@ -14,6 +14,11 @@ type SplitRevealProps = {
   /** Seconds between words. */
   step?: number;
   duration?: number;
+  /**
+   * Above-the-fold text: animate with CSS from the first paint instead of
+   * waiting for JavaScript to hydrate and detect it in view.
+   */
+  immediate?: boolean;
 };
 
 const word: Variants = {
@@ -24,6 +29,13 @@ const word: Variants = {
     transition: { duration, ease: EASE_OUT },
   }),
 };
+
+/**
+ * Per-word clip with breathing room on every side so italic overhangs,
+ * ascenders and descenders are not clipped; negative margins cancel it out.
+ */
+const MASK =
+  "-mx-[0.1em] -mb-[0.14em] -mt-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.14em] pt-[0.1em] align-bottom";
 
 /**
  * Masked word-by-word reveal: each word slides up from behind its own clip.
@@ -41,21 +53,55 @@ export function SplitReveal({
   delay = 0,
   step = 0.08,
   duration = 1.1,
+  immediate = false,
 }: SplitRevealProps) {
   const skipEntrance = useSkipEntrance();
   const [settled, setSettled] = useState(skipEntrance);
   const timer = useRef<number | undefined>(undefined);
   const words = text.split(" ");
 
+  const total = (delay + step * (words.length - 1) + duration) * 1000;
+
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // CSS mode: the animation is already running; swap to plain text after it.
+  useEffect(() => {
+    if (!immediate || settled) return;
+    timer.current = window.setTimeout(() => setSettled(true), total + 80);
+  }, [immediate, settled, total]);
 
   if (settled) {
     const Plain = as;
     return <Plain className={className}>{text}</Plain>;
   }
 
+  if (immediate) {
+    const Plain = as;
+    return (
+      <Plain aria-label={text} className={className}>
+        {words.map((value, index) => (
+          <Fragment key={`${value}-${index}`}>
+            {index > 0 && " "}
+            <span aria-hidden className={MASK}>
+              <span
+                className="animate-enter-word inline-block origin-bottom-left"
+                style={
+                  {
+                    "--enter-duration": `${duration}s`,
+                    animationDelay: `${delay + index * step}s`,
+                  } as React.CSSProperties
+                }
+              >
+                {value}
+              </span>
+            </span>
+          </Fragment>
+        ))}
+      </Plain>
+    );
+  }
+
   const Tag = motion[as];
-  const total = (delay + step * (words.length - 1) + duration) * 1000;
 
   return (
     <Tag
@@ -80,7 +126,7 @@ export function SplitReveal({
             // Breathing room on every side so italic overhangs, ascenders and
             // descenders are not clipped by the mask; negative margins cancel
             // it out in the layout.
-            className="-mx-[0.1em] -mb-[0.14em] -mt-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.14em] pt-[0.1em] align-bottom"
+            className={MASK}
           >
             <motion.span
               className="inline-block origin-bottom-left"

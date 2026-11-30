@@ -40,7 +40,7 @@ export function FlowCover({ active, hero }: CoverProps) {
         />
       </div>
 
-      <CoverBadge label="Flow · tempo real" />
+      <CoverBadge label="Flow · notificações" />
     </CoverStage>
   );
 }

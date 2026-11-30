@@ -136,7 +136,7 @@ export const projects: Project[] = [
     period: "2025 — 2026",
     role: "Full-stack · 3Code",
     summary:
-      "Plataforma de gestão da 3Code: sistema de tickets com SLA e histórico em tempo real, quadros Kanban e dashboards de KPIs, além da landing page e da documentação do produto.",
+      "Plataforma de gestão da 3Code: sistema de tickets, quadros Kanban para CRM e dashboards de KPIs, além da landing page e da documentação do produto.",
     highlights: [
       "Front-end em React e Vite com back-end em C#/.NET.",
       "Integração com a API automatizada via Swagger e Orval, gerando tipagens e hooks.",
